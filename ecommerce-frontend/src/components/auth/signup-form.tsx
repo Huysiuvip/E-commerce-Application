@@ -1,5 +1,5 @@
 'use client';
-import { useSignUp } from '@/hooks/user-auth';
+import { useGoogleSignIn, useSignUp } from '@/hooks/use-auth';
 import { SignUpDto } from '@/types/api.type';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -17,6 +17,7 @@ import {
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
+import { SocialAuthButtons } from './social-auth-buttons';
 
 type SignUpFormValues = SignUpDto & { confirmPassword: string };
 
@@ -26,6 +27,11 @@ const SignUpForm = ({ className, ...props }: React.ComponentProps<'div'>) => {
     verifyEmail: 'Tạo tài khoản thành công! Vui lòng kiểm tra email để xác minh.',
     error: 'Đăng ký thất bại',
   });
+
+  const { signInWithGoogle, isLoading: isGoogleLoading } = useGoogleSignIn({
+    error: 'Không thể khởi tạo đăng nhập Google',
+  });
+
   const signUpSchema = useMemo(
     () =>
       z
@@ -132,6 +138,12 @@ const SignUpForm = ({ className, ...props }: React.ComponentProps<'div'>) => {
                   {signUpMutation.isPending ? 'Đang tạo tài khoản...' : 'Đăng ký'}
                 </Button>
               </Field>
+
+              <FieldSeparator>hoặc</FieldSeparator>
+              <SocialAuthButtons
+                onGoogleSignIn={signInWithGoogle}
+                isGoogleLoading={isGoogleLoading}
+              />
 
               <FieldDescription className="text-center">
                 Đã có tài khoản?{' '}

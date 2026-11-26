@@ -1,5 +1,5 @@
 'use client';
-import { useSignIn } from '@/hooks/user-auth';
+import { useGoogleSignIn, useSignIn } from '@/hooks/use-auth';
 import { SignInDto } from '@/types/api.type';
 import { useSearchParams } from 'next/navigation';
 import React, { useMemo } from 'react';
@@ -7,12 +7,20 @@ import * as z from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Card, CardContent } from '../ui/card';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator } from '../ui/field';
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from '../ui/field';
 import { Input } from '../ui/input';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 import Image from 'next/image';
 import { Checkbox } from '../ui/checkbox';
+import { SocialAuthButtons } from './social-auth-buttons';
 
 const SignInForm = ({ className, ...props }: React.ComponentProps<'div'>) => {
   const searchParams = useSearchParams();
@@ -24,6 +32,9 @@ const SignInForm = ({ className, ...props }: React.ComponentProps<'div'>) => {
     },
     redirectTo,
   );
+  const { signInWithGoogle, isLoading: isGoogleLoading } = useGoogleSignIn({
+    error: 'Không thể khởi tạo đăng nhập Google',
+  });
 
   type SignInFormValues = SignInDto & { rememberMe: boolean };
   const signInSchema = useMemo(
@@ -68,9 +79,7 @@ const SignInForm = ({ className, ...props }: React.ComponentProps<'div'>) => {
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
                 <h1 className="text-2xl font-bold">Chào mừng trở lại</h1>
-                <p className="text-muted-foreground text-balance">
-                  Đăng nhập vào tài khoản 
-                </p>
+                <p className="text-muted-foreground text-balance">Đăng nhập vào tài khoản</p>
               </div>
 
               <Field>
@@ -130,6 +139,10 @@ const SignInForm = ({ className, ...props }: React.ComponentProps<'div'>) => {
               </Field>
 
               <FieldSeparator>hoặc</FieldSeparator>
+              <SocialAuthButtons
+                onGoogleSignIn={signInWithGoogle}
+                isGoogleLoading={isGoogleLoading}
+              />
 
               <FieldDescription className="text-center">
                 Chưa có tài khoản?{' '}

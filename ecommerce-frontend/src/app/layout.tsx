@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { QueryProvider } from '@/providers/query-provider';
 import { Toaster } from 'sonner';
+import { Header } from '@/components/header/header';
 
 const inter = Inter({
   variable: '--font-inter',
@@ -28,8 +29,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="vi"
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col"> 
         <QueryProvider>
+           <Header/>
           {children}
           <Toaster position='bottom-right' richColors/>
           </QueryProvider>
