@@ -8,7 +8,7 @@ import {
 } from '@nestjs/common';
 import { EmailService } from './email.service';
 import { ApiExcludeController } from '@nestjs/swagger';
-import { internalSecretGuard } from 'src/core/guards/internal-secret-guard';
+import { internalSecretGuard } from 'src/core/guards/internal-secret.guard';
 import { SendAuthEmailDto } from './dto/send-auth-email.dto';
 
 @ApiExcludeController()

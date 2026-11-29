@@ -9,8 +9,6 @@ import {
   SignUpDto,
   User,
 } from '@/types/api.type';
-import { resetPassword } from 'better-auth/api';
-import { Onest } from 'next/font/google';
 
 function mapAuthUser(u: {
   id: string;

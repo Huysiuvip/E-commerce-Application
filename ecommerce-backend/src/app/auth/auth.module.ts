@@ -7,6 +7,8 @@ import { SessionAuthService } from './session-auth/session-auth.service';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { UserModule } from '../user/user.module';
+import { AuthGuard } from 'src/core/guards/auth.guard';
+import { RolesGuard } from 'src/core/guards/role.guard';
 
 @Global()
 @Module({
@@ -14,8 +16,8 @@ import { UserModule } from '../user/user.module';
     TypeOrmModule.forFeature([Account, Session, Verification]),
     UserModule,
   ],
-  providers: [SessionAuthService, AuthService],
-  exports: [SessionAuthService],
+  providers: [SessionAuthService, AuthService, AuthGuard, RolesGuard],
+  exports: [SessionAuthService, AuthGuard, RolesGuard],
   controllers: [AuthController],
 })
 export class AuthModule {}
