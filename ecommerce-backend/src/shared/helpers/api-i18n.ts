@@ -1,4 +1,8 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 
 const messages: Record<string, string> = {
   'errors.common.userNotFound': 'Không tìm thấy người dùng',
@@ -16,4 +20,7 @@ export function apiBadRequest(key: string): never {
 }
 export function apiNotFound(key: string): never {
   throw new NotFoundException(translateApiMessage(key));
+}
+export function apiConflict(key: string): never {
+  throw new ConflictException(translateApiMessage(key));
 }

@@ -3,7 +3,6 @@ import {
   Get,
   Post,
   Body,
-  Patch,
   Param,
   Delete,
   ParseUUIDPipe,
@@ -13,6 +12,8 @@ import { CategoryService } from './category.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
@@ -28,9 +29,10 @@ export class CategoryController {
   constructor(private readonly categoryService: CategoryService) {}
 
   @Post()
+  @ApiBearerAuth()
   @RequiredRoles(UserRole.ADMIN)
   @ApiOperation({ summary: 'Tạo danh mục', operationId: 'category_create' })
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     description: 'Ví dụ phản hồi',
     schema: { example: ResEx.category.one },
   })
@@ -69,6 +71,7 @@ export class CategoryController {
   }
 
   @Put(':id')
+  @ApiBearerAuth()
   @RequiredRoles(UserRole.ADMIN)
   @ApiOperation({
     summary: 'Cập nhật danh mục',
@@ -90,6 +93,7 @@ export class CategoryController {
   }
 
   @Delete(':id')
+  @ApiBearerAuth()
   @RequiredRoles(UserRole.ADMIN)
   @ApiOperation({
     summary: 'Xóa danh mục',
